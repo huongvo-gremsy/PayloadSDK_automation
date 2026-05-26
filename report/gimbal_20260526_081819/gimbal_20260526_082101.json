@@ -1,0 +1,142 @@
+{
+  "started_at": "2026-05-26T01:18:19.616798+00:00",
+  "finished_at": "2026-05-26T01:21:01.383177+00:00",
+  "duration_s": 161.77,
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "steps": [
+    {
+      "name": "check_connect",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 2.57,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "connect"
+      ],
+      "started_at": "2026-05-26T01:18:19.616806+00:00",
+      "finished_at": "2026-05-26T01:18:22.190309+00:00",
+      "output_lines": 21
+    },
+    {
+      "name": "gimbal_load_settings_before",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 8.11,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "settings"
+      ],
+      "started_at": "2026-05-26T01:18:24.193355+00:00",
+      "finished_at": "2026-05-26T01:18:32.298553+00:00",
+      "output_lines": 96
+    },
+    {
+      "name": "gimbal_change_settings",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 7.34,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "settings"
+      ],
+      "started_at": "2026-05-26T01:18:33.300472+00:00",
+      "finished_at": "2026-05-26T01:18:40.645017+00:00",
+      "output_lines": 43
+    },
+    {
+      "name": "gimbal_load_settings_after",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 8.11,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "settings"
+      ],
+      "started_at": "2026-05-26T01:18:41.647323+00:00",
+      "finished_at": "2026-05-26T01:18:49.752460+00:00",
+      "output_lines": 96
+    },
+    {
+      "name": "gimbal_move_angle",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 11.95,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "motion"
+      ],
+      "started_at": "2026-05-26T01:18:50.754706+00:00",
+      "finished_at": "2026-05-26T01:19:02.708827+00:00",
+      "output_lines": 23
+    },
+    {
+      "name": "gimbal_move_speed",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 11.9,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "motion"
+      ],
+      "started_at": "2026-05-26T01:19:03.710404+00:00",
+      "finished_at": "2026-05-26T01:19:15.610101+00:00",
+      "output_lines": 129
+    },
+    {
+      "name": "gimbal_set_mode",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 26.52,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "mode"
+      ],
+      "started_at": "2026-05-26T01:19:16.610900+00:00",
+      "finished_at": "2026-05-26T01:19:43.132111+00:00",
+      "output_lines": 24
+    },
+    {
+      "name": "gimbal_control_example",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 76.25,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "gimbal",
+        "mode",
+        "control"
+      ],
+      "started_at": "2026-05-26T01:19:44.134731+00:00",
+      "finished_at": "2026-05-26T01:21:00.380900+00:00",
+      "output_lines": 44
+    }
+  ]
+}

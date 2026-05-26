@@ -1,0 +1,179 @@
+{
+  "started_at": "2026-05-26T04:14:39.444000+00:00",
+  "finished_at": "2026-05-26T04:16:14.674000+00:00",
+  "duration_s": 95.23,
+  "summary": {
+    "total": 10,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 1
+  },
+  "steps": [
+    {
+      "name": "payload_do_object_detection",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 12.85,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "tracking",
+        "detection"
+      ],
+      "started_at": "2026-05-26T04:14:39.450000+00:00",
+      "finished_at": "2026-05-26T04:14:52.295000+00:00",
+      "output_lines": 22
+    },
+    {
+      "name": "payload_do_object_tracking",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 15.18,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "tracking"
+      ],
+      "started_at": "2026-05-26T04:14:53.323000+00:00",
+      "finished_at": "2026-05-26T04:15:08.500000+00:00",
+      "output_lines": 713
+    },
+    {
+      "name": "payload_download_media_files",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 8.16,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "media",
+        "download"
+      ],
+      "started_at": "2026-05-26T04:15:09.514000+00:00",
+      "finished_at": "2026-05-26T04:15:17.677000+00:00",
+      "output_lines": 17
+    },
+    {
+      "name": "payload_extract_tiff_file",
+      "status": "SKIP",
+      "passed": true,
+      "duration_s": 0.0,
+      "return_code": null,
+      "attempt": 1,
+      "failure_reason": "skipped",
+      "tags": [
+        "payload",
+        "thermal",
+        "tiff"
+      ],
+      "started_at": "2026-05-26T04:15:18.684000+00:00",
+      "finished_at": "2026-05-26T04:15:18.684000+00:00",
+      "output_lines": 0
+    },
+    {
+      "name": "payload_get_fov_status",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 8.17,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "camera",
+        "fov"
+      ],
+      "started_at": "2026-05-26T04:15:18.687000+00:00",
+      "finished_at": "2026-05-26T04:15:26.857000+00:00",
+      "output_lines": 33
+    },
+    {
+      "name": "payload_get_status",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 8.15,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "status"
+      ],
+      "started_at": "2026-05-26T04:15:27.867000+00:00",
+      "finished_at": "2026-05-26T04:15:36.013000+00:00",
+      "output_lines": 387
+    },
+    {
+      "name": "payload_get_video_streaming",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 15.15,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "streaming",
+        "video"
+      ],
+      "started_at": "2026-05-26T04:15:37.021000+00:00",
+      "finished_at": "2026-05-26T04:15:52.176000+00:00",
+      "output_lines": 31
+    },
+    {
+      "name": "payload_set_gps",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 8.14,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "gps"
+      ],
+      "started_at": "2026-05-26T04:15:53.181000+00:00",
+      "finished_at": "2026-05-26T04:16:01.326000+00:00",
+      "output_lines": 204
+    },
+    {
+      "name": "payload_set_stream_bitrate",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 2.2,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "stream",
+        "bitrate"
+      ],
+      "started_at": "2026-05-26T04:16:02.330000+00:00",
+      "finished_at": "2026-05-26T04:16:04.526000+00:00",
+      "output_lines": 17
+    },
+    {
+      "name": "payload_set_system_time",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 8.13,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "payload",
+        "time"
+      ],
+      "started_at": "2026-05-26T04:16:05.534000+00:00",
+      "finished_at": "2026-05-26T04:16:13.669000+00:00",
+      "output_lines": 26
+    }
+  ]
+}

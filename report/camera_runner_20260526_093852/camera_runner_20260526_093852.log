@@ -1,0 +1,74 @@
+09:38:52 [INFO] PayloadSDK Camera Test Runner
+09:38:52 [INFO] Examples  : /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples
+09:38:52 [INFO] Python    : /usr/bin/python3
+09:38:52 [INFO] Steps     : 14 active, 0 skipped
+09:38:52 [INFO] ━━ [check_connect] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/check_connect.py
+09:38:54 [INFO] ── [check_connect] PASS  (2.3s, rc=0)
+09:38:54 [INFO] [check_connect] Waiting 2.0s before next step…
+09:38:56 [INFO] PASS  check_connect                  PASS  2.3s
+09:38:56 [INFO] ━━ [camera_eo_capture_image] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_eo_capture_image.py
+09:39:01 [INFO] [camera_eo_capture_image] All expected outputs found — terminating early.
+09:39:01 [INFO] [camera_eo_capture_image] Sending SIGINT (Ctrl+C equivalent)…
+09:39:01 [INFO] ── [camera_eo_capture_image] PASS  (4.9s, rc=-2)
+09:39:01 [INFO] [camera_eo_capture_image] Waiting 1.0s before next step…
+09:39:02 [INFO] PASS  camera_eo_capture_image        PASS  4.9s
+09:39:02 [INFO] ━━ [camera_eo_record_video] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_eo_record_video.py
+09:39:16 [INFO] ── [camera_eo_record_video] PASS  (13.3s, rc=0)
+09:39:16 [INFO] [camera_eo_record_video] Waiting 1.0s before next step…
+09:39:17 [INFO] PASS  camera_eo_record_video         PASS  13.3s
+09:39:17 [INFO] ━━ [camera_eo_set_shutter_speed] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_eo_set_shutter_speed.py
+09:39:33 [INFO] [camera_eo_set_shutter_speed] max_duration=16.0s reached — sending SIGINT.
+09:39:33 [INFO] [camera_eo_set_shutter_speed] Sending SIGINT (Ctrl+C equivalent)…
+09:39:33 [INFO] ── [camera_eo_set_shutter_speed] PASS  (16.2s, rc=0)
+09:39:33 [INFO] [camera_eo_set_shutter_speed] Waiting 1.0s before next step…
+09:39:34 [INFO] PASS  camera_eo_set_shutter_speed    PASS  16.2s
+09:39:34 [INFO] ━━ [camera_eo_set_zoom_focus] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_eo_set_zoom_focus.py
+09:40:27 [INFO] ── [camera_eo_set_zoom_focus] PASS  (53.4s, rc=0)
+09:40:27 [INFO] [camera_eo_set_zoom_focus] Waiting 1.0s before next step…
+09:40:28 [INFO] PASS  camera_eo_set_zoom_focus       PASS  53.4s
+09:40:28 [INFO] ━━ [camera_ir_capture_image] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_ir_capture_image.py
+09:40:33 [INFO] [camera_ir_capture_image] All expected outputs found — terminating early.
+09:40:33 [INFO] [camera_ir_capture_image] Sending SIGINT (Ctrl+C equivalent)…
+09:40:33 [INFO] ── [camera_ir_capture_image] PASS  (5.1s, rc=-2)
+09:40:33 [INFO] [camera_ir_capture_image] Waiting 1.0s before next step…
+09:40:34 [INFO] PASS  camera_ir_capture_image        PASS  5.1s
+09:40:34 [INFO] ━━ [camera_ir_record_video] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_ir_record_video.py
+09:40:47 [INFO] ── [camera_ir_record_video] PASS  (12.5s, rc=0)
+09:40:47 [INFO] [camera_ir_record_video] Waiting 1.0s before next step…
+09:40:48 [INFO] PASS  camera_ir_record_video         PASS  12.5s
+09:40:48 [INFO] ━━ [camera_ir_set_palette] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_ir_set_palette.py
+09:41:09 [INFO] ── [camera_ir_set_palette] PASS  (21.2s, rc=0)
+09:41:09 [INFO] [camera_ir_set_palette] Waiting 1.0s before next step…
+09:41:10 [INFO] PASS  camera_ir_set_palette          PASS  21.2s
+09:41:10 [INFO] ━━ [camera_ir_set_zoom] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_ir_set_zoom.py
+09:41:51 [INFO] ── [camera_ir_set_zoom] PASS  (41.3s, rc=0)
+09:41:51 [INFO] [camera_ir_set_zoom] Waiting 1.0s before next step…
+09:41:52 [INFO] PASS  camera_ir_set_zoom             PASS  41.3s
+09:41:52 [INFO] ━━ [camera_ir_do_ffc_control] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_ir_do_ffc_control.py
+09:42:19 [INFO] ── [camera_ir_do_ffc_control] PASS  (26.2s, rc=0)
+09:42:19 [INFO] [camera_ir_do_ffc_control] Waiting 1.0s before next step…
+09:42:20 [INFO] PASS  camera_ir_do_ffc_control       PASS  26.2s
+09:42:20 [INFO] ━━ [camera_time_lapse_photography] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_time_lapse_photography.py
+09:42:35 [INFO] ── [camera_time_lapse_photography] PASS  (15.3s, rc=0)
+09:42:35 [INFO] [camera_time_lapse_photography] Waiting 1.0s before next step…
+09:42:36 [INFO] PASS  camera_time_lapse_photography  PASS  15.3s
+09:42:36 [INFO] ━━ [camera_change_settings] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_change_settings.py
+09:42:53 [INFO] ── [camera_change_settings] PASS  (17.3s, rc=0)
+09:42:53 [INFO] [camera_change_settings] Waiting 1.0s before next step…
+09:42:54 [INFO] PASS  camera_change_settings         PASS  17.3s
+09:42:54 [INFO] ━━ [camera_load_settings] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_load_settings.py
+09:43:05 [INFO] ── [camera_load_settings] PASS  (11.2s, rc=0)
+09:43:05 [INFO] [camera_load_settings] Waiting 1.0s before next step…
+09:43:06 [INFO] PASS  camera_load_settings           PASS  11.2s
+09:43:06 [INFO] ━━ [camera_do_setzoom_individual] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/camera_do_setzoom_individual.py
+09:44:01 [WARNING] [camera_do_setzoom_individual] timeout=55.0s reached — killing process.
+09:44:01 [INFO] [camera_do_setzoom_individual] Sending SIGINT (Ctrl+C equivalent)…
+09:44:01 [INFO] ── [camera_do_setzoom_individual] PASS  (55.1s, rc=0)
+09:44:01 [INFO] [camera_do_setzoom_individual] Waiting 1.0s before next step…
+09:44:02 [INFO] PASS  camera_do_setzoom_individual   PASS  55.1s
+09:44:02 [INFO] 
+09:44:02 [INFO] =======================================================
+09:44:02 [INFO]   RESULTS:  14 passed  0 failed  0 skipped  (310.3s total)
+09:44:02 [INFO] =======================================================
+09:44:02 [INFO] Report written → /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/automation/report/camera_runner_20260526_093852/camera_runner_20260526_094402.html
+09:44:02 [INFO] LOG file    -> /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/automation/report/camera_runner_20260526_093852/camera_runner_20260526_093852.log

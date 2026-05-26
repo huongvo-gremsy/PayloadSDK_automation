@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regression Report — 2026-05-26 11:16:14</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 32px 40px; border-bottom: 1px solid #1e293b; }
+  .header h1 { font-size: 1.6rem; font-weight: 700; color: #f1f5f9; letter-spacing: -0.02em; }
+  .header .meta { color: #64748b; font-size: 0.85rem; margin-top: 6px; }
+  .summary { display: flex; gap: 16px; padding: 24px 40px; flex-wrap: wrap; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px 24px; min-width: 140px; }
+  .card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 6px; }
+  .card .value { font-size: 2rem; font-weight: 700; line-height: 1; }
+  .card.total  .value { color: #94a3b8; }
+  .card.passed .value { color: #22c55e; }
+  .card.failed .value { color: #ef4444; }
+  .card.skip   .value { color: #94a3b8; }
+  .card.dur    .value { color: #818cf8; font-size: 1.4rem; }
+  .progress-wrap { padding: 0 40px 24px; }
+  .progress-bar { height: 6px; background: #1e293b; border-radius: 9999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #4ade80); border-radius: 9999px; transition: width 0.4s; }
+  .progress-label { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
+  .table-wrap { padding: 0 40px 40px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; table-layout: fixed; min-width: 1500px; }
+  thead tr { background: #1e293b; }
+  th { padding: 10px 14px; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: #64748b; border-bottom: 1px solid #334155; white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  tr:hover td { background: #1e293b44; }
+  th.col-idx, td.col-idx { width: 16%; }
+  th.col-step, td.col-step { width: 38%; }
+  th.col-status, td.col-status { width: 5%; }
+  th.col-duration, td.col-duration { width: 6%; }
+  th.col-rc, td.col-rc { width: 4%; }
+  th.col-tags, td.col-tags { width: 6%; }
+  th.col-output, td.col-output { width: 35%; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; }
+  .badge-PASS { background: #14532d; color: #4ade80; }
+  .badge-FAIL { background: #450a0a; color: #f87171; }
+  .badge-SKIP { background: #1e293b; color: #64748b; }
+  .step-name { font-weight: 600; color: #f1f5f9; }
+  .reason { color: #f87171; font-size: 0.8rem; margin-top: 4px; font-family: monospace; }
+  .tags span { display: inline-block; background: #1e3a5f; color: #93c5fd; border-radius: 4px; padding: 1px 7px; font-size: 0.68rem; margin-right: 4px; }
+  .dur { color: #94a3b8; font-family: monospace; white-space: nowrap; }
+  .rc { font-family: monospace; color: #64748b; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; color: #64748b; font-size: 0.78rem; }
+  summary:hover { color: #94a3b8; }
+  .col-output summary { white-space: nowrap; }
+  .col-output pre { min-width: 100%; }
+  pre { background: #0f172a; border: 1px solid #1e293b; border-radius: 6px; padding: 10px; margin-top: 6px; font-size: 0.75rem; color: #94a3b8; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; max-height: 260px; overflow-y: auto; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📡 PayloadSDK Python Report</h1>
+  <div class="meta">Generated 2026-05-26 11:16:14 &nbsp;·&nbsp; Duration 95.2s</div>
+</div>
+
+<div class="summary">
+  <div class="card total"><div class="label">Total</div><div class="value">10</div></div>
+  <div class="card passed"><div class="label">Passed</div><div class="value">9</div></div>
+  <div class="card failed"><div class="label">Failed</div><div class="value">0</div></div>
+  <div class="card skip"><div class="label">Skipped</div><div class="value">1</div></div>
+  <div class="card dur"><div class="label">Duration</div><div class="value">95.2s</div></div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+  <div class="progress-label">90% pass rate (9/10)</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th class="col-idx">#</th>
+  <th class="col-step">Step</th>
+  <th class="col-status">Status</th>
+  <th class="col-duration">Duration</th>
+  <th class="col-rc">RC</th>
+  <th class="col-tags">Tags</th>
+  <th class="col-output">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_do_object_detection</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">12.85s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>tracking</span><span>detection</span></td>
+  <td class="col-output"><details><summary>show output (22 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting Set gimbal mode example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Set view source to EO!
+Enable object detection, delay in 10 secs to load model
+Disable object detection. Exit!
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_do_object_tracking</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">15.18s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>tracking</span></td>
+  <td class="col-output"><details><summary>show output (713 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting Do Object Tracking example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Active the tracker
+Thread created
+
+Start tracking new object
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 0.00, w: 0.00, h: 0.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 0.00, h: 0.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 0.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 2.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+Lost object. Release the tracker then Try catch another object
+onPayloadStatusChanged, status: 2.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 2.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 2.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 2.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+Active the tracker
+Start tracking new object
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+Tracker in IDLE mode.
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+Active the tracker
+Start tracking new object
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 703.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 703.00, y: 796.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 703.00, y: 796.00, w: 125.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 703.00, y: 796.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 703.00, y: 796.00, w: 125.00, h: 125.00
+Object was tracked. Keep this object for 5 seconds...
+onPayloadStatusChanged, status: 1.00, x: 705.00, y: 796.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 705.00, y: 796.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 705.00, y: 796.00, w: 121.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 705.00, y: 796.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 705.00, y: 796.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 702.00, y: 796.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 702.00, y: 781.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 702.00, y: 781.00, w: 133.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 702.00, y: 781.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 702.00, y: 781.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 721.00, y: 781.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 721.00, y: 772.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 721.00, y: 772.00, w: 123.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 721.00, y: 772.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 721.00, y: 772.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 747.00, y: 772.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 747.00, y: 718.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 747.00, y: 718.00, w: 133.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 747.00, y: 718.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 747.00, y: 718.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 757.00, y: 718.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 757.00, y: 693.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 757.00, y: 693.00, w: 144.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 757.00, y: 693.00, w: 144.00, h: 144.00
+onPayloadStatusChanged, status: 1.00, x: 757.00, y: 693.00, w: 144.00, h: 144.00
+onPayloadStatusChanged, status: 1.00, x: 774.00, y: 693.00, w: 144.00, h: 144.00
+onPayloadStatusChanged, status: 1.00, x: 774.00, y: 703.00, w: 144.00, h: 144.00
+onPayloadStatusChanged, status: 1.00, x: 774.00, y: 703.00, w: 121.00, h: 144.00
+onPayloadStatusChanged, status: 1.00, x: 774.00, y: 703.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 774.00, y: 703.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 792.00, y: 703.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 792.00, y: 693.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 792.00, y: 693.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 792.00, y: 693.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 792.00, y: 693.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 803.00, y: 693.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 803.00, y: 620.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 803.00, y: 620.00, w: 125.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 803.00, y: 620.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 803.00, y: 620.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 824.00, y: 620.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 824.00, y: 579.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 824.00, y: 579.00, w: 128.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 824.00, y: 579.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 824.00, y: 579.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 839.00, y: 579.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 839.00, y: 550.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 839.00, y: 550.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 839.00, y: 550.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 839.00, y: 550.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 550.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 566.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 566.00, w: 121.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 566.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 566.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 853.00, y: 566.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 853.00, y: 538.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 853.00, y: 538.00, w: 125.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 853.00, y: 538.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 853.00, y: 538.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 538.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 522.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 522.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 522.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 522.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 868.00, y: 522.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 868.00, y: 516.00, w: 125.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 868.00, y: 516.00, w: 121.00, h: 125.00
+onPayloadStatusChanged, status: 1.00, x: 868.00, y: 516.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 868.00, y: 516.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 874.00, y: 516.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 874.00, y: 512.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 874.00, y: 512.00, w: 123.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 874.00, y: 512.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 874.00, y: 512.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 878.00, y: 512.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 878.00, y: 505.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 878.00, y: 505.00, w: 118.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 878.00, y: 505.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 878.00, y: 505.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 882.00, y: 505.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 882.00, y: 499.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 882.00, y: 499.00, w: 121.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 882.00, y: 499.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 882.00, y: 499.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 886.00, y: 499.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 886.00, y: 497.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 886.00, y: 497.00, w: 116.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 886.00, y: 497.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 886.00, y: 497.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 497.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 494.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 494.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 494.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 494.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 494.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 492.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 492.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 492.00, w: 116.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 492.00, w: 116.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 492.00, w: 116.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 488.00, w: 116.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 488.00, w: 116.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 488.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 488.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 488.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 477.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 477.00, w: 114.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 477.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 477.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 477.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 478.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 478.00, w: 116.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 478.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 478.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 478.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 473.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 473.00, w: 121.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 473.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 473.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 897.00, y: 473.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 897.00, y: 466.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 897.00, y: 466.00, w: 123.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 897.00, y: 466.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 897.00, y: 466.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 466.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 111.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 474.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 474.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 474.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 474.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 474.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 471.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 471.00, w: 123.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 471.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 471.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 471.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 476.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 476.00, w: 121.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 476.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 476.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 476.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 481.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 481.00, w: 114.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 118.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 121.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 478.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 478.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 486.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 486.00, w: 116.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 482.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 482.00, w: 121.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 482.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 482.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 482.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 485.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 485.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 485.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 485.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 485.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 481.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 481.00, w: 118.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 481.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 481.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 481.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 487.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 487.00, w: 116.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 487.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 486.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 491.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 491.00, w: 111.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 491.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 491.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 491.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 493.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 493.00, w: 107.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 493.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 493.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 493.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 488.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 488.00, w: 114.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 488.00, w: 114.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 488.00, w: 114.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 488.00, w: 114.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 479.00, w: 114.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 479.00, w: 118.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 479.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 901.00, y: 479.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 479.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 478.00, w: 123.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 478.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 478.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 478.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 123.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 116.00, h: 123.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 479.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 479.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 479.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 479.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 479.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 118.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 474.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 474.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 474.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 474.00, w: 118.00, h: 118.00
+Object was released. Wait 3 seconds...
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 474.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 0.00, x: 902.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 478.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 118.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+Active the tracker
+Start tracking new object
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 0.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 813.00, y: 476.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 813.00, y: 74.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 813.00, y: 74.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 813.00, y: 74.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 813.00, y: 74.00, w: 128.00, h: 128.00
+Object was tracked. Keep this object for 5 seconds...
+onPayloadStatusChanged, status: 1.00, x: 808.00, y: 74.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 808.00, y: 73.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 808.00, y: 73.00, w: 136.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 808.00, y: 73.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 808.00, y: 73.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 804.00, y: 73.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 804.00, y: 71.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 804.00, y: 71.00, w: 141.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 804.00, y: 71.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 804.00, y: 71.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 809.00, y: 71.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 809.00, y: 82.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 809.00, y: 82.00, w: 136.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 809.00, y: 82.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 809.00, y: 82.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 818.00, y: 82.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 818.00, y: 120.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 818.00, y: 120.00, w: 147.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 818.00, y: 120.00, w: 147.00, h: 147.00
+onPayloadStatusChanged, status: 1.00, x: 818.00, y: 120.00, w: 147.00, h: 147.00
+onPayloadStatusChanged, status: 1.00, x: 834.00, y: 120.00, w: 147.00, h: 147.00
+onPayloadStatusChanged, status: 1.00, x: 834.00, y: 185.00, w: 147.00, h: 147.00
+onPayloadStatusChanged, status: 1.00, x: 834.00, y: 185.00, w: 133.00, h: 147.00
+onPayloadStatusChanged, status: 1.00, x: 834.00, y: 185.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 834.00, y: 185.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 840.00, y: 185.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 840.00, y: 243.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 840.00, y: 243.00, w: 141.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 840.00, y: 243.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 840.00, y: 243.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 243.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 283.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 283.00, w: 136.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 283.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 851.00, y: 283.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 860.00, y: 283.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 860.00, y: 332.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 860.00, y: 332.00, w: 133.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 860.00, y: 332.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 860.00, y: 332.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 332.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 352.00, w: 133.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 352.00, w: 136.00, h: 133.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 352.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 862.00, y: 352.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 863.00, y: 352.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 863.00, y: 372.00, w: 136.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 863.00, y: 372.00, w: 141.00, h: 136.00
+onPayloadStatusChanged, status: 1.00, x: 863.00, y: 372.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 863.00, y: 372.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 877.00, y: 372.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 877.00, y: 398.00, w: 141.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 877.00, y: 398.00, w: 128.00, h: 141.00
+onPayloadStatusChanged, status: 1.00, x: 877.00, y: 398.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 877.00, y: 398.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 398.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 418.00, w: 128.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 418.00, w: 116.00, h: 128.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 418.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 890.00, y: 418.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 893.00, y: 418.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 893.00, y: 428.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 893.00, y: 428.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 893.00, y: 428.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 893.00, y: 428.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 428.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 436.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 436.00, w: 121.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 436.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 889.00, y: 436.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 436.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 447.00, w: 121.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 447.00, w: 116.00, h: 121.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 447.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 894.00, y: 447.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 447.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 453.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 453.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 453.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 453.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 453.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 457.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 457.00, w: 118.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 457.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 895.00, y: 457.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 457.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 464.00, w: 118.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 464.00, w: 116.00, h: 118.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 464.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 898.00, y: 464.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 464.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 465.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 465.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 465.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 896.00, y: 465.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 465.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 469.00, w: 116.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 469.00, w: 107.00, h: 116.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 469.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 469.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 469.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 471.00, w: 107.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 471.00, w: 111.00, h: 107.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 471.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 471.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 471.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 476.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 476.00, w: 114.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 476.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 476.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 476.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 900.00, y: 475.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 475.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 109.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 109.00, h: 109.00
+onPayloadStatusChanged, status: 1.00, x: 903.00, y: 477.00, w: 109.00, h: 109.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 477.00, w: 109.00, h: 109.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 479.00, w: 109.00, h: 109.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 479.00, w: 111.00, h: 109.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 479.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 904.00, y: 479.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 479.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 479.00, w: 111.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 479.00, w: 114.00, h: 111.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 479.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 479.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 479.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 481.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+onPayloadStatusChanged, status: 1.00, x: 902.00, y: 482.00, w: 114.00, h: 114.00
+
+TERMINATING AT USER REQUEST
+
+onPayloadStatusChanged, status: 1.00, x: 899.00, y: 482.00, w: 114.00, h: 114.00
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_download_media_files</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">8.16s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>media</span><span>download</span></td>
+  <td class="col-output"><details><summary>show output (17 lines)</summary><pre>Starting Download Media Files example...
+Press Ctrl+C to exit at any time.
+Using payload IP from config: 192.168.16.68
+The download directory is in current folder.
+Media server URL: http://192.168.16.68:8000
+
+----
+Select an option:
+  1. List media files
+  2. Download a Image or a Video
+  3. Download all Images
+  4. Download all Videos
+  Enter &#x27;q&#x27; to quit
+Choice: 
+
+TERMINATING AT USER REQUEST
+Exiting download media files program...</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_extract_tiff_file</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-SKIP">SKIP</span></td>
+  <td class="dur col-duration">0.0s</td>
+  <td class="rc col-rc">—</td>
+  <td class="tags col-tags"><span>payload</span><span>thermal</span><span>tiff</span></td>
+  <td class="col-output">—</td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_get_fov_status</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">8.17s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>camera</span><span>fov</span></td>
+  <td class="col-output"><details><summary>show output (33 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting Set gimbal mode example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+HFOV: 66.41 - VFOV: 51.98
+HFOV: 22.80 - VFOV: 18.40
+HFOV: 66.41 - VFOV: 51.98
+HFOV: 22.80 - VFOV: 18.40
+HFOV: 66.41 - VFOV: 51.98
+HFOV: 22.80 - VFOV: 18.40
+HFOV: 66.41 - VFOV: 51.98
+HFOV: 22.80 - VFOV: 18.40
+HFOV: 66.41 - VFOV: 51.98
+HFOV: 22.80 - VFOV: 18.40
+HFOV: 66.41 - VFOV: 51.98
+HFOV: 22.80 - VFOV: 18.40
+HFOV: 66.41 - VFOV: 51.98
+HFOV: 22.80 - VFOV: 18.40
+
+TERMINATING AT USER REQUEST
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_get_status</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">8.15s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>status</span></td>
+  <td class="col-output"><details><summary>show output (387 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting Set gimbal mode example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+Pitch: 27.02 - Roll: -0.19 - Yaw: -118.21
+[INFO] Payload connected!
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload PARAM_TARGET_COOR_LON: 0.000000
+Payload PARAM_TARGET_COOR_LAT: 0.000000
+Payload PARAM_TARGET_COOR_ALT: 0.000000
+Payload PARAM_CAM_VIEW_MODE: 1.00
+Payload PARAM_CAM_REC_SOURCE: 2.00
+Payload PARAM_PAYLOAD_GPS_LON: -73.935242
+Payload PARAM_CAM_IR_TYPE: 2.00
+Payload PARAM_CAM_IR_PALETTE_ID: 3.00
+Payload PARAM_GIMBAL_MODE: 2.00
+Payload PARAM_PAYLOAD_GPS_LAT: 40.730610
+Payload PARAM_PAYLOAD_GPS_ALT: 50.000000
+Payload PARAM_CAM_IR_FFC_MODE: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.21
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.00 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.00 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.00 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.00 - Roll: -0.19 - Yaw: -118.32
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload PARAM_TARGET_COOR_LON: 0.000000
+Payload PARAM_TARGET_COOR_LAT: 0.000000
+Payload PARAM_TARGET_COOR_ALT: 0.000000
+Payload PARAM_CAM_VIEW_MODE: 1.00
+Payload PARAM_CAM_REC_SOURCE: 2.00
+Payload PARAM_PAYLOAD_GPS_LON: -73.935242
+Payload PARAM_CAM_IR_TYPE: 2.00
+Payload PARAM_CAM_IR_PALETTE_ID: 3.00
+Payload PARAM_GIMBAL_MODE: 2.00
+Payload PARAM_PAYLOAD_GPS_LAT: 40.730610
+Payload PARAM_PAYLOAD_GPS_ALT: 50.000000
+Payload PARAM_CAM_IR_FFC_MODE: 0.00
+Pitch: 27.00 - Roll: -0.19 - Yaw: -118.34
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.99 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.97 - Roll: -0.19 - Yaw: -118.43
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.96 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.95 - Roll: -0.19 - Yaw: -118.43
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.95 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.96 - Roll: -0.19 - Yaw: -118.34
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.96 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.95 - Roll: -0.19 - Yaw: -118.43
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.95 - Roll: -0.19 - Yaw: -118.41
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload PARAM_TARGET_COOR_LON: 0.000000
+Payload PARAM_TARGET_COOR_LAT: 0.000000
+Payload PARAM_TARGET_COOR_ALT: 0.000000
+Payload PARAM_CAM_VIEW_MODE: 1.00
+Payload PARAM_CAM_REC_SOURCE: 2.00
+Payload PARAM_PAYLOAD_GPS_LON: -73.935242
+Payload PARAM_CAM_IR_TYPE: 2.00
+Payload PARAM_CAM_IR_PALETTE_ID: 3.00
+Payload PARAM_GIMBAL_MODE: 2.00
+Payload PARAM_PAYLOAD_GPS_LAT: 40.730610
+Payload PARAM_PAYLOAD_GPS_ALT: 50.000000
+Payload PARAM_CAM_IR_FFC_MODE: 0.00
+Pitch: 26.96 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.98 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.99 - Roll: -0.19 - Yaw: -118.34
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.02 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.01 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 27.00 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.98 - Roll: -0.19 - Yaw: -118.30
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.96 - Roll: -0.19 - Yaw: -118.32
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload PARAM_TARGET_COOR_LON: 0.000000
+Payload PARAM_TARGET_COOR_LAT: 0.000000
+Payload PARAM_TARGET_COOR_ALT: 0.000000
+Payload PARAM_CAM_VIEW_MODE: 1.00
+Payload PARAM_CAM_REC_SOURCE: 2.00
+Payload PARAM_PAYLOAD_GPS_LON: -73.935242
+Payload PARAM_CAM_IR_TYPE: 2.00
+Payload PARAM_CAM_IR_PALETTE_ID: 3.00
+Payload PARAM_GIMBAL_MODE: 2.00
+Payload PARAM_PAYLOAD_GPS_LAT: 40.730610
+Payload PARAM_PAYLOAD_GPS_ALT: 50.000000
+Payload PARAM_CAM_IR_FFC_MODE: 0.00
+Pitch: 26.95 - Roll: -0.19 - Yaw: -118.32
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.92 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.90 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.87 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.85 - Roll: -0.19 - Yaw: -118.41
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.84 - Roll: -0.19 - Yaw: -118.52
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.82 - Roll: -0.19 - Yaw: -118.54
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.81 - Roll: -0.19 - Yaw: -118.52
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Pitch: 26.80 - Roll: -0.19 - Yaw: -118.54
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload LRF_RANGE: 0.00
+Pitch: 26.78 - Roll: -0.19 - Yaw: -118.52
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.52
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload PARAM_TARGET_COOR_LON: 0.000000
+Payload PARAM_TARGET_COOR_LAT: 0.000000
+Payload PARAM_TARGET_COOR_ALT: 0.000000
+Payload PARAM_CAM_VIEW_MODE: 1.00
+Payload PARAM_CAM_REC_SOURCE: 2.00
+Payload PARAM_PAYLOAD_GPS_LON: -73.935242
+Payload PARAM_CAM_IR_TYPE: 2.00
+Payload PARAM_CAM_IR_PALETTE_ID: 3.00
+Payload PARAM_GIMBAL_MODE: 2.00
+Payload PARAM_PAYLOAD_GPS_LAT: 40.730610
+Payload PARAM_PAYLOAD_GPS_ALT: 50.000000
+Payload PARAM_CAM_IR_FFC_MODE: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.52
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.52
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.76 - Roll: -0.19 - Yaw: -118.61
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.76 - Roll: -0.19 - Yaw: -118.63
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.61
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.63
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.63
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.61
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.77 - Roll: -0.19 - Yaw: -118.61
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.76 - Roll: -0.19 - Yaw: -118.61
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload PARAM_TARGET_COOR_LON: 0.000000
+Payload PARAM_TARGET_COOR_LAT: 0.000000
+Payload PARAM_TARGET_COOR_ALT: 0.000000
+Payload PARAM_CAM_VIEW_MODE: 1.00
+Payload PARAM_CAM_REC_SOURCE: 2.00
+Payload PARAM_PAYLOAD_GPS_LON: -73.935242
+Payload PARAM_CAM_IR_TYPE: 2.00
+Payload PARAM_CAM_IR_PALETTE_ID: 3.00
+Payload PARAM_GIMBAL_MODE: 2.00
+Payload PARAM_PAYLOAD_GPS_LAT: 40.730610
+Payload PARAM_PAYLOAD_GPS_ALT: 50.000000
+Payload PARAM_CAM_IR_FFC_MODE: 0.00
+Pitch: 26.76 - Roll: -0.19 - Yaw: -118.63
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.75 - Roll: -0.19 - Yaw: -118.63
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.73 - Roll: -0.19 - Yaw: -118.63
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.72 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.70 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.69 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.68 - Roll: -0.19 - Yaw: -118.70
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.68 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.67 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.66 - Roll: -0.19 - Yaw: -118.72
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Payload PARAM_TARGET_COOR_LON: 0.000000
+Payload PARAM_TARGET_COOR_LAT: 0.000000
+Payload PARAM_TARGET_COOR_ALT: 0.000000
+Payload PARAM_CAM_VIEW_MODE: 1.00
+Payload PARAM_CAM_REC_SOURCE: 2.00
+Payload PARAM_PAYLOAD_GPS_LON: -73.935242
+Payload PARAM_CAM_IR_TYPE: 2.00
+Payload PARAM_CAM_IR_PALETTE_ID: 3.00
+Payload PARAM_GIMBAL_MODE: 2.00
+Payload PARAM_PAYLOAD_GPS_LAT: 40.730610
+Payload PARAM_PAYLOAD_GPS_ALT: 50.000000
+Payload PARAM_CAM_IR_FFC_MODE: 0.00
+Pitch: 26.66 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.66 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.65 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.65 - Roll: -0.19 - Yaw: -118.74
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.66 - Roll: -0.19 - Yaw: -118.74
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+Pitch: 26.67 - Roll: -0.19 - Yaw: -118.72
+Payload LRF_RANGE: 0.00
+Payload PARAM_LRF_OFSET_X: 0.00
+Payload PARAM_LRF_OFSET_Y: 0.00
+
+TERMINATING AT USER REQUEST
+Pitch: 26.68 - Roll: -0.19 - Yaw: -118.74
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_get_video_streaming</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">15.15s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>streaming</span><span>video</span></td>
+  <td class="col-output"><details><summary>show output (31 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting GetStreaming example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Send request to read camera&#x27;s information
+   ---&gt; Got payload has streaming video, Check streaming URI
+   ---&gt; Got streaming information:
+   ---&gt; Streaming type: 0.00
+   ---&gt; Streaming resolution_v: 1080.00
+   ---&gt; Streaming resolution_h: 1920.00
+   ---&gt; Streaming uri: rtsp://192.168.16.68:8554/payload
+GStreamer thread created
+
+Starting GStreamer pipeline: rtspsrc location=rtsp://192.168.16.68:8554/payload latency=0 ! decodebin ! videoconvert ! autovideosink sync=false async=false
+
+TERMINATING AT USER REQUEST
+
+[INFO] Connection closed.
+Exit GStreamer</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_set_gps</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">8.14s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>gps</span></td>
+  <td class="col-output"><details><summary>show output (204 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting SendGPS example with moving coordinates...
+Route: New York City -&gt; Philadelphia
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 0 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 1 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 2 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 3 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 4 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 5 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 6 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 7 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 8 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 9 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 10 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 11 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 12 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 13 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 14 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 15 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 16 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 17 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 18 (Fix Type: 1)
+GPS Fix Type: 1 (NO_FIX) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 19 (Fix Type: 1)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 20 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 20 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 21 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 21 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 22 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 22 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 23 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 23 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 24 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 24 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 25 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 25 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 26 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 26 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 27 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 27 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 28 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 28 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 29 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 29 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 30 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 30 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 31 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 31 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 32 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 32 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 33 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 33 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 34 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 34 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 35 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 35 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 36 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 36 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 37 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 37 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 38 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 38 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 39 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 39 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 40 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 40 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 41 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 41 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 42 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 42 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 43 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 43 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 44 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 44 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 45 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 45 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 46 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 46 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 47 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 47 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 48 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 48 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 49 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 49 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 50 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 50 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 51 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 51 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 52 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 52 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 53 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 53 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 54 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 54 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 55 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 55 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 56 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 56 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 57 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 57 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 58 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 58 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 59 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 59 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 60 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 60 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 61 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 61 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 62 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 62 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 63 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 63 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 64 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 64 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 65 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 65 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 66 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 66 (DGPS Fix Available)
+GPS Fix Type: 4 (DGPS) | Lat: 40.730610, Lon: -73.935242, Alt: 50.0m
+Send GPS_RAW_INT to payload: 67 (Fix Type: 4)
+Send GLOBAL_POSITION_INT to payload: 67 (DGPS Fix Available)
+
+TERMINATING AT USER REQUEST
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_set_stream_bitrate</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">2.2s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>stream</span><span>bitrate</span></td>
+  <td class="col-output"><details><summary>show output (17 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting SendSystemTime example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+The stream bitrate was set to 1000000</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">payload_set_system_time</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">8.13s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>payload</span><span>time</span></td>
+  <td class="col-output"><details><summary>show output (26 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting SendSystemTime example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Send System Time to payload: 0, 1779768966686167
+Send System Time to payload: 1, 1779768967686405
+Send System Time to payload: 2, 1779768968687545
+Send System Time to payload: 3, 1779768969688673
+Send System Time to payload: 4, 1779768970689813
+Send System Time to payload: 5, 1779768971690430
+Send System Time to payload: 6, 1779768972691576
+
+TERMINATING AT USER REQUEST
+[INFO] Connection closed.</pre></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</body>
+</html>

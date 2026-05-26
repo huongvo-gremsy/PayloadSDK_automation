@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regression Report — 2026-05-26 09:44:02</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 32px 40px; border-bottom: 1px solid #1e293b; }
+  .header h1 { font-size: 1.6rem; font-weight: 700; color: #f1f5f9; letter-spacing: -0.02em; }
+  .header .meta { color: #64748b; font-size: 0.85rem; margin-top: 6px; }
+  .summary { display: flex; gap: 16px; padding: 24px 40px; flex-wrap: wrap; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px 24px; min-width: 140px; }
+  .card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 6px; }
+  .card .value { font-size: 2rem; font-weight: 700; line-height: 1; }
+  .card.total  .value { color: #94a3b8; }
+  .card.passed .value { color: #22c55e; }
+  .card.failed .value { color: #ef4444; }
+  .card.skip   .value { color: #94a3b8; }
+  .card.dur    .value { color: #818cf8; font-size: 1.4rem; }
+  .progress-wrap { padding: 0 40px 24px; }
+  .progress-bar { height: 6px; background: #1e293b; border-radius: 9999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #4ade80); border-radius: 9999px; transition: width 0.4s; }
+  .progress-label { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
+  .table-wrap { padding: 0 40px 40px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; table-layout: fixed; min-width: 1500px; }
+  thead tr { background: #1e293b; }
+  th { padding: 10px 14px; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: #64748b; border-bottom: 1px solid #334155; white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  tr:hover td { background: #1e293b44; }
+  th.col-idx, td.col-idx { width: 16%; }
+  th.col-step, td.col-step { width: 38%; }
+  th.col-status, td.col-status { width: 5%; }
+  th.col-duration, td.col-duration { width: 6%; }
+  th.col-rc, td.col-rc { width: 4%; }
+  th.col-tags, td.col-tags { width: 6%; }
+  th.col-output, td.col-output { width: 35%; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; }
+  .badge-PASS { background: #14532d; color: #4ade80; }
+  .badge-FAIL { background: #450a0a; color: #f87171; }
+  .badge-SKIP { background: #1e293b; color: #64748b; }
+  .step-name { font-weight: 600; color: #f1f5f9; }
+  .reason { color: #f87171; font-size: 0.8rem; margin-top: 4px; font-family: monospace; }
+  .tags span { display: inline-block; background: #1e3a5f; color: #93c5fd; border-radius: 4px; padding: 1px 7px; font-size: 0.68rem; margin-right: 4px; }
+  .dur { color: #94a3b8; font-family: monospace; white-space: nowrap; }
+  .rc { font-family: monospace; color: #64748b; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; color: #64748b; font-size: 0.78rem; }
+  summary:hover { color: #94a3b8; }
+  .col-output summary { white-space: nowrap; }
+  .col-output pre { min-width: 100%; }
+  pre { background: #0f172a; border: 1px solid #1e293b; border-radius: 6px; padding: 10px; margin-top: 6px; font-size: 0.75rem; color: #94a3b8; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; max-height: 260px; overflow-y: auto; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📡 PayloadSDK Python Report</h1>
+  <div class="meta">Generated 2026-05-26 09:44:02 &nbsp;·&nbsp; Duration 310.3s</div>
+</div>
+
+<div class="summary">
+  <div class="card total"><div class="label">Total</div><div class="value">14</div></div>
+  <div class="card passed"><div class="label">Passed</div><div class="value">14</div></div>
+  <div class="card failed"><div class="label">Failed</div><div class="value">0</div></div>
+  <div class="card skip"><div class="label">Skipped</div><div class="value">0</div></div>
+  <div class="card dur"><div class="label">Duration</div><div class="value">310.3s</div></div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <div class="progress-label">100% pass rate (14/14)</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th class="col-idx">#</th>
+  <th class="col-step">Step</th>
+  <th class="col-status">Status</th>
+  <th class="col-duration">Duration</th>
+  <th class="col-rc">RC</th>
+  <th class="col-tags">Tags</th>
+  <th class="col-output">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">check_connect</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">2.32s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>connect</span></td>
+  <td class="col-output"><details><summary>show output (21 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting ConnectPayload example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+✅ Connection test completed successfully!
+Payload is connected and responding.
+[INFO] Connection closed.
+Connection closed gracefully.
+Check connection example finished.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_eo_capture_image</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">4.86s</td>
+  <td class="rc col-rc">-2</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>capture</span></td>
+  <td class="col-output"><details><summary>show output (47 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting CaptureImage example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Change view source to EO!
+
+Got PAYLOAD_ACK for command 530.00 with status 0.00, progress: 0.00
+   ---&gt; Payload in Image mode, do capture image
+   ---&gt; Payload is completed capture image, Do next sequence 2
+Got payload storage info: total: 238560.00 MB, used: 9100.88 MB, available: 229459.12 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+Got camera mode: 1.00
+   ---&gt; Payload in Video mode, change camera mode
+Got PAYLOAD_ACK for command 530.00 with status 0.00, progress: 0.00
+   ---&gt; Payload in Image mode, do capture image
+   ---&gt; Payload is completed capture image, Do next sequence 1
+Got payload storage info: total: 238560.00 MB, used: 9100.88 MB, available: 229459.12 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+Got camera mode: 1.00
+   ---&gt; Payload in Video mode, change camera mode
+Got PAYLOAD_ACK for command 530.00 with status 0.00, progress: 0.00
+   ---&gt; Payload in Image mode, do capture image
+   ---&gt; Payload is completed capture image, Do next sequence 0
+Got payload storage info: total: 238560.00 MB, used: 9100.88 MB, available: 229459.12 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+[INFO] Connection closed.
+Payload connection closed successfully.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_eo_record_video</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">13.31s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>record</span></td>
+  <td class="col-output"><details><summary>show output (38 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting RecordVideo example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Got payload storage info: total: 238560.00 MB, used: 9100.88 MB, available: 229459.12 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+Got camera mode: 1.00
+   ---&gt; Payload in Video mode, do record video
+Payload is recording video in 10s, wait...
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+   ---&gt; Payload is completed record video
+[INFO] Connection closed.
+Payload connection closed successfully.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_eo_set_shutter_speed</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">16.22s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>shutter</span></td>
+  <td class="col-output"><details><summary>show output (27 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting Set gimbal mode example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Set view source to EO!
+Shutter (C_V_SP): 1/1000 (code 27)
+Shutter (C_V_SP): 1/10 (code 13)
+Shutter (C_V_SP): 1/1000 (code 27)
+Shutter (C_V_SP): 1/10 (code 13)
+Shutter (C_V_SP): 1/1000 (code 27)
+Shutter (C_V_SP): 1/10 (code 13)
+Shutter (C_V_SP): 1/1000 (code 27)
+
+TERMINATING AT USER REQUEST
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_eo_set_zoom_focus</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">53.35s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>zoom</span><span>focus</span></td>
+  <td class="col-output"><details><summary>show output (57 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting CaptureImage example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Set view source to EO!
+Set zoom level to 1x!
+Zoom In 4 times!
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Out 2 times!
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+Start Zoom In!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Stop Zoom!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Start Zoom Out!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Stop Zoom!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 50%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 70%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 100%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 0%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Start Focus In!
+ --&gt; Got ack, from command: 532 - result: 0.00
+Stop Focus!
+ --&gt; Got ack, from command: 532 - result: 0.00
+Start Focus Out!
+ --&gt; Got ack, from command: 532 - result: 0.00
+Stop Focus!
+ --&gt; Got ack, from command: 532 - result: 0.00
+Auto Focus!
+!--------------------!
+
+ --&gt; Got ack, from command: 532 - result: 0.00
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_ir_capture_image</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">5.12s</td>
+  <td class="rc col-rc">-2</td>
+  <td class="tags col-tags"><span>camera</span><span>ir</span><span>capture</span></td>
+  <td class="col-output"><details><summary>show output (47 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting CaptureImage example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Change view source to IR!
+
+Got PAYLOAD_ACK for command 530.00 with status 0.00, progress: 0.00
+   ---&gt; Payload in Image mode, do capture image
+   ---&gt; Payload is completed capture image, Do next sequence 2
+Got payload storage info: total: 238560.00 MB, used: 9106.38 MB, available: 229453.62 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+Got camera mode: 1.00
+   ---&gt; Payload in Video mode, change camera mode
+Got PAYLOAD_ACK for command 530.00 with status 0.00, progress: 0.00
+   ---&gt; Payload in Image mode, do capture image
+   ---&gt; Payload is completed capture image, Do next sequence 1
+Got payload storage info: total: 238560.00 MB, used: 9106.38 MB, available: 229453.62 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+Got camera mode: 1.00
+   ---&gt; Payload in Video mode, change camera mode
+Got PAYLOAD_ACK for command 530.00 with status 0.00, progress: 0.00
+   ---&gt; Payload in Image mode, do capture image
+   ---&gt; Payload is completed capture image, Do next sequence 0
+Got payload storage info: total: 238560.00 MB, used: 9106.38 MB, available: 229453.62 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+[INFO] Connection closed.
+Payload connection closed successfully.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_ir_record_video</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">12.49s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>ir</span><span>record</span></td>
+  <td class="col-output"><details><summary>show output (88 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting RecordVideo example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Got payload storage info: total: 238560.00 MB, used: 9106.38 MB, available: 229453.62 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+Got camera mode: 1.00
+   ---&gt; Payload in Video mode, do record video
+Payload is recording video for 10s, wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 0
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 0
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 0
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 0
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 1000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 1000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 2000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 2000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 2000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 3000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 3000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 3000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 4000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 4000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 4000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 5000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 5000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 5000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 6000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 6000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 7000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 7000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 7000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 8000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 8000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 8000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 9000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 9000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 9000
+   ---&gt; Payload is recording. Wait...
+   ---&gt; Recording status: video_status: 1.00, recording_time_ms: 10000
+   ---&gt; Target recording time reached, stop record video
+   ---&gt; Payload is completed record video
+[INFO] Connection closed.
+Payload connection closed successfully.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_ir_set_palette</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">21.21s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>ir</span><span>palette</span></td>
+  <td class="col-output"><details><summary>show output (30 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting set palette example...
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Set view source to IR!
+ --&gt; SET:      F1: WhiteHot        |       G1: WhiteHot
+ --&gt; SET:      F1: BlackHot        |       G1: Fulgurite
+ --&gt; SET:      F1: Rainbow         |       G1: IronRed
+ --&gt; SET:      F1: RainbowHC       |       G1: HotIron
+ --&gt; SET:      F1: Ironbow         |       G1: Medical
+ --&gt; SET:      F1: Lava            |       G1: Arctic
+ --&gt; SET:      F1: Arctic          |       G1: Rainbow1
+ --&gt; SET:      F1: Globow          |       G1: Rainbow2
+ --&gt; SET:      F1: Gradedfire      |       G1: Tint
+ --&gt; SET:      F1: Hottest         |       G1: BlackHot
+[INFO] Connection closed.
+Payload connection closed successfully.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_ir_set_zoom</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">41.25s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>ir</span><span>zoom</span></td>
+  <td class="col-output"><details><summary>show output (46 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting CaptureImage example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Set view source to IR!
+Set zoom level to 1x!
+Zoom In 4 times!
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Out 2 times!
+ --&gt; Got ack, from command: 531 - result: 0.00
+ --&gt; Got ack, from command: 531 - result: 0.00
+Start Zoom In!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Stop Zoom!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Start Zoom Out!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Stop Zoom!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 50%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 70%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 100%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+Zoom Range 0%!
+ --&gt; Got ack, from command: 531 - result: 0.00
+!--------------------!
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_ir_do_ffc_control</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">26.22s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>ir</span><span>ffc</span></td>
+  <td class="col-output"><details><summary>show output (28 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting IR FFC Control example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Change FFC to Auto, waiting for 5secs.
+Change FFC to Manual, waiting for 5secs.
+Trigger FFC, 1
+Trigger FFC, 2
+Trigger FFC, 3
+Trigger FFC, 4
+Trigger FFC, 5
+Done. Exit...
+[INFO] Connection closed.
+Payload connection closed successfully.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_time_lapse_photography</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">15.3s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>settings</span></td>
+  <td class="col-output"><details><summary>show output (32 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting CaptureImage example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Got PAYLOAD_ACK for command 530.00 with status 0.00, progress: 0.00
+   ---&gt; Payload in Image mode, do capture image
+Payload is capturing image elapsed time between 3s, within 12s, wait...
+Captured ...
+Captured ...
+Captured ...
+Captured ...
+   ---&gt; Payload is completed capture image
+Got payload storage info: total: 238560.00 MB, used: 9107.00 MB, available: 229453.00 MB
+   ---&gt; Storage ready, check capture status
+Got payload capture status: image_status: 0.00, video_status: 0.00
+   ---&gt; Payload is idle, Check camera mode
+[INFO] Connection closed.
+Payload connection closed successfully.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_change_settings</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">17.31s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>settings</span></td>
+  <td class="col-output"><details><summary>show output (120 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting SetPayloadSettings example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+[INFO] Checking payload connection
+[INFO] Payload connected!
+Set view source to EO!
+------------------------&gt; Init values 
+
+ --&gt; Param_id: CAM_MODE, value: 1.00
+ --&gt; Param_id: C_SOURCE, value: 1.00
+ --&gt; Param_id: C_T_G, value: 1.00
+ --&gt; Param_id: C_T_ISO_M, value: 0.00
+ --&gt; Param_id: C_T_ISO_THR, value: 20.00
+ --&gt; Param_id: C_T_PALETTE, value: 9.00
+ --&gt; Param_id: C_T_SPOT_M, value: 1.00
+ --&gt; Param_id: C_T_SPOT_S, value: 16.00
+ --&gt; Param_id: C_T_SPOT_U, value: 2.00
+ --&gt; Param_id: C_T_ZOOM, value: 0.00
+ --&gt; Param_id: C_V_AE, value: 10.00
+ --&gt; Param_id: C_V_BGAIN, value: 43.00
+ --&gt; Param_id: C_V_BrP, value: 0.00
+ --&gt; Param_id: C_V_DEFOG, value: 2.00
+ --&gt; Param_id: C_V_DEFOG_LV, value: 0.00
+ --&gt; Param_id: C_V_FA, value: 0.00
+ --&gt; Param_id: C_V_FLIP, value: 3.00
+ --&gt; Param_id: C_V_FM, value: 2.00
+ --&gt; Param_id: C_V_FREEZE, value: 3.00
+ --&gt; Param_id: C_V_FV, value: 6.00
+ --&gt; Param_id: C_V_F_SPD, value: 0.00
+ --&gt; Param_id: C_V_GAIN, value: 13.00
+ --&gt; Param_id: C_V_HS, value: 2.00
+ --&gt; Param_id: C_V_ICR, value: 3.00
+ --&gt; Param_id: C_V_ICR_MAN, value: 3.00
+ --&gt; Param_id: C_V_ICR_THR, value: 128.00
+ --&gt; Param_id: C_V_IrP, value: 25.00
+ --&gt; Param_id: C_V_MinSP, value: 23.00
+ --&gt; Param_id: C_V_REC, value: 2.00
+ --&gt; Param_id: C_V_RGAIN, value: 128.00
+ --&gt; Param_id: C_V_SP, value: 27.00
+ --&gt; Param_id: C_V_WB, value: 0.00
+ --&gt; Param_id: C_V_ZM_CB_LV, value: 0.00
+ --&gt; Param_id: C_V_ZM_MODE, value: 2.00
+ --&gt; Param_id: C_V_ZM_SR_LV, value: 0.00
+ --&gt; Param_id: C_V_Z_SPD, value: 4.00
+ --&gt; Param_id: GB_FW_FLAG, value: 0.00
+ --&gt; Param_id: GB_MODE, value: 2.00
+ --&gt; Param_id: LRF_MODE, value: 3.00
+ --&gt; Param_id: OSD_MODE, value: 2.00
+ --&gt; Param_id: RC_MODE, value: 1.00
+ --&gt; Param_id: SETTING_TARGET, value: 0.00
+ --&gt; Param_id: STORAGE_TYPE, value: 1.00
+ --&gt; Param_id: TRACK_MODE, value: 0.00
+
+Change some params
+
+------------------------&gt; Changed values 
+
+ --&gt; Param_id: CAM_MODE, value: 1.00
+ --&gt; Param_id: C_SOURCE, value: 1.00
+ --&gt; Param_id: C_T_G, value: 1.00
+ --&gt; Param_id: C_T_ISO_M, value: 0.00
+ --&gt; Param_id: C_T_ISO_THR, value: 20.00
+ --&gt; Param_id: C_T_PALETTE, value: 9.00
+ --&gt; Param_id: C_T_SPOT_M, value: 1.00
+ --&gt; Param_id: C_T_SPOT_S, value: 16.00
+ --&gt; Param_id: C_T_SPOT_U, value: 2.00
+ --&gt; Param_id: C_T_ZOOM, value: 0.00
+ --&gt; Param_id: C_V_AE, value: 10.00
+ --&gt; Param_id: C_V_BGAIN, value: 43.00
+ --&gt; Param_id: C_V_BrP, value: 0.00
+ --&gt; Param_id: C_V_DEFOG, value: 2.00
+ --&gt; Param_id: C_V_DEFOG_LV, value: 0.00
+ --&gt; Param_id: C_V_FA, value: 0.00
+ --&gt; Param_id: C_V_FLIP, value: 3.00
+ --&gt; Param_id: C_V_FM, value: 2.00
+ --&gt; Param_id: C_V_FREEZE, value: 3.00
+ --&gt; Param_id: C_V_FV, value: 6.00
+ --&gt; Param_id: C_V_F_SPD, value: 0.00
+ --&gt; Param_id: C_V_GAIN, value: 13.00
+ --&gt; Param_id: C_V_HS, value: 2.00
+ --&gt; Param_id: C_V_ICR, value: 3.00
+ --&gt; Param_id: C_V_ICR_MAN, value: 3.00
+ --&gt; Param_id: C_V_ICR_THR, value: 128.00
+ --&gt; Param_id: C_V_IrP, value: 25.00
+ --&gt; Param_id: C_V_MinSP, value: 23.00
+ --&gt; Param_id: C_V_REC, value: 2.00
+ --&gt; Param_id: C_V_RGAIN, value: 128.00
+ --&gt; Param_id: C_V_SP, value: 27.00
+ --&gt; Param_id: C_V_WB, value: 0.00
+ --&gt; Param_id: C_V_ZM_CB_LV, value: 0.00
+ --&gt; Param_id: C_V_ZM_MODE, value: 2.00
+ --&gt; Param_id: C_V_ZM_SR_LV, value: 0.00
+ --&gt; Param_id: C_V_Z_SPD, value: 4.00
+ --&gt; Param_id: GB_FW_FLAG, value: 0.00
+ --&gt; Param_id: GB_MODE, value: 2.00
+ --&gt; Param_id: LRF_MODE, value: 3.00
+ --&gt; Param_id: OSD_MODE, value: 2.00
+ --&gt; Param_id: RC_MODE, value: 1.00
+ --&gt; Param_id: SETTING_TARGET, value: 0.00
+ --&gt; Param_id: STORAGE_TYPE, value: 1.00
+ --&gt; Param_id: TRACK_MODE, value: 0.00
+------------------------&gt; Setting ICR mode to AUTO
+------------------------&gt; Setting ICR mode to MANUAL
+------------------------&gt; Enabling manual ICR
+------------------------&gt; Setting ICR threshold to 128
+------------------------&gt; Disabling manual ICR
+------------------------&gt; ICR example finished!
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_load_settings</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">11.24s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>settings</span></td>
+  <td class="col-output"><details><summary>show output (63 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting LoadPayloadSettings example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+ --&gt; Param_id: CAM_MODE, value: 1.00
+ --&gt; Param_id: C_SOURCE, value: 1.00
+ --&gt; Param_id: C_T_G, value: 1.00
+ --&gt; Param_id: C_T_ISO_M, value: 0.00
+ --&gt; Param_id: C_T_ISO_THR, value: 20.00
+ --&gt; Param_id: C_T_PALETTE, value: 9.00
+ --&gt; Param_id: C_T_SPOT_M, value: 1.00
+ --&gt; Param_id: C_T_SPOT_S, value: 16.00
+ --&gt; Param_id: C_T_SPOT_U, value: 2.00
+ --&gt; Param_id: C_T_ZOOM, value: 0.00
+ --&gt; Param_id: C_V_AE, value: 10.00
+ --&gt; Param_id: C_V_BGAIN, value: 43.00
+ --&gt; Param_id: C_V_BrP, value: 0.00
+ --&gt; Param_id: C_V_DEFOG, value: 2.00
+ --&gt; Param_id: C_V_DEFOG_LV, value: 0.00
+ --&gt; Param_id: C_V_FA, value: 0.00
+ --&gt; Param_id: C_V_FLIP, value: 3.00
+ --&gt; Param_id: C_V_FM, value: 2.00
+ --&gt; Param_id: C_V_FREEZE, value: 3.00
+ --&gt; Param_id: C_V_FV, value: 6.00
+ --&gt; Param_id: C_V_F_SPD, value: 0.00
+ --&gt; Param_id: C_V_GAIN, value: 13.00
+ --&gt; Param_id: C_V_HS, value: 2.00
+ --&gt; Param_id: C_V_ICR, value: 3.00
+ --&gt; Param_id: C_V_ICR_MAN, value: 3.00
+ --&gt; Param_id: C_V_ICR_THR, value: 128.00
+ --&gt; Param_id: C_V_IrP, value: 25.00
+ --&gt; Param_id: C_V_MinSP, value: 23.00
+ --&gt; Param_id: C_V_REC, value: 2.00
+ --&gt; Param_id: C_V_RGAIN, value: 128.00
+ --&gt; Param_id: C_V_SP, value: 27.00
+ --&gt; Param_id: C_V_WB, value: 0.00
+ --&gt; Param_id: C_V_ZM_CB_LV, value: 0.00
+ --&gt; Param_id: C_V_ZM_MODE, value: 2.00
+ --&gt; Param_id: C_V_ZM_SR_LV, value: 0.00
+ --&gt; Param_id: C_V_Z_SPD, value: 4.00
+ --&gt; Param_id: GB_FW_FLAG, value: 0.00
+ --&gt; Param_id: GB_MODE, value: 2.00
+ --&gt; Param_id: LRF_MODE, value: 3.00
+ --&gt; Param_id: OSD_MODE, value: 2.00
+ --&gt; Param_id: RC_MODE, value: 1.00
+ --&gt; Param_id: SETTING_TARGET, value: 0.00
+ --&gt; Param_id: STORAGE_TYPE, value: 1.00
+ --&gt; Param_id: TRACK_MODE, value: 0.00
+[INFO] Connection closed.</pre></details></td>
+</tr>
+<tr>
+  <td class="rc col-idx">python3</td>
+  <td class="col-step">
+    <div class="step-name">camera_do_setzoom_individual</div>
+    
+    
+  </td>
+  <td class="col-status"><span class="badge badge-PASS">PASS</span></td>
+  <td class="dur col-duration">55.1s</td>
+  <td class="rc col-rc">0</td>
+  <td class="tags col-tags"><span>camera</span><span>eo</span><span>zoom</span></td>
+  <td class="col-output"><details><summary>show output (191 lines)</summary><pre>[INFO] Loading payload definitions for VIO
+[INFO] VIO definitions loaded successfully
+Starting ConnectPayload example...
+
+Starting Gremsy PayloadSdk 3.0.1_build.12122025
+[INFO] Gremsy Payload SDK Configuration
+[INFO] SDK Version: 3.0.1_build.12122025
+[INFO] Payload Type: VIO
+[INFO] Connection: udpout:192.168.16.68:14566
+[INFO] System ID: 1
+[INFO] Component ID: 193
+[INFO] Connecting to udpout:192.168.16.68:14566
+[INFO] Sending initial ping
+[INFO] Starting receive thread
+Waiting for payload signal!
+
+[INFO] Checking payload connection
+[INFO] Payload connected!
+[EO] Forcing view source to EO over IR composite...
+
+ --&gt; Got ack, from command: 511 - result: 0.00
+Payload EO_ZOOM_LEVEL: 1.00
+ --&gt; Got ext_ack, result 0.00
+ --&gt; Got ack, from command: 511 - result: 0.00
+Payload IR_ZOOM_LEVEL: 1.00
+
+[EO] Switching zoom mode to Super Resolution...
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+[EO] Setting Super Resolution zoom to 1x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+[EO] Stepping Super Resolution zoom up to 4x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 3.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 4.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 4.00
+Payload IR_ZOOM_LEVEL: 1.00
+[EO] Driving Super Resolution zoom to 30x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 4.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 12.60
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 30.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 30.00
+Payload IR_ZOOM_LEVEL: 1.00
+[EO] Switching to Combine zoom mode for extended range...
+
+[EO] Combine zoom: resetting to 1x.
+
+ --&gt; Got ext_ack, result 0.00
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 33.33
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 9.98
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 2.79
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 1.00
+[EO] Combine zoom: jumping to 40x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 1.13
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 3.73
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 11.14
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 31.41
+Payload IR_ZOOM_LEVEL: 1.00
+[EO] Combine zoom: pushing to 240x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 47.10
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 167.28
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 1.00
+[IR] Switching view source to IR over EO composite...
+
+[IR] Setting zoom to 1x.
+
+ --&gt; Got ext_ack, result 0.00
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 1.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 1.00
+[IR] Stepping zoom to 4x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 4.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 4.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 4.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 4.00
+[IR] Increasing zoom to 8x for maximum magnification.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 8.00
+[EO] Forcing view source to EO over IR composite...
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 8.00
+
+[EO] Switching zoom mode to Super Resolution...
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 240.00
+Payload IR_ZOOM_LEVEL: 8.00
+[EO] Setting Super Resolution zoom to 1x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 20.00
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 14.25
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 4.30
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 1.61
+Payload IR_ZOOM_LEVEL: 8.00
+[EO] Stepping Super Resolution zoom up to 4x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 1.00
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 2.46
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 4.00
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 4.00
+Payload IR_ZOOM_LEVEL: 8.00
+[EO] Driving Super Resolution zoom to 30x.
+
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 4.00
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 8.76
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 21.23
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 30.00
+Payload IR_ZOOM_LEVEL: 8.00
+[EO] Switching to Combine zoom mode for extended range...
+
+[EO] Combine zoom: resetting to 1x.
+
+ --&gt; Got ext_ack, result 0.00
+ --&gt; Got ext_ack, result 0.00
+Payload EO_ZOOM_LEVEL: 30.00
+Payload IR_ZOOM_LEVEL: 8.00
+Payload EO_ZOOM_LEVEL: 6.12
+Payload IR_ZOOM_LEVEL: 8.00
+
+TERMINATING AT USER REQUEST
+[INFO] Connection closed.</pre></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</body>
+</html>

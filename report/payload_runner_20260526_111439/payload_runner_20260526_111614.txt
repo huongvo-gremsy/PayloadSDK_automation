@@ -1,0 +1,23 @@
+PayloadSDK Test Summary
+========================================
+Started : 2026-05-26T04:14:39.444000+00:00
+Finished: 2026-05-26T04:16:14.674000+00:00
+Duration: 95.23s
+
+Summary
+  Total  : 10
+  Passed : 9
+  Failed : 0
+  Skipped: 1
+
+Steps
+[PASS] payload_do_object_detection | duration=12.85s | attempt=1 | rc=0
+[PASS] payload_do_object_tracking | duration=15.18s | attempt=1 | rc=0
+[PASS] payload_download_media_files | duration=8.16s | attempt=1 | rc=0
+[SKIP] payload_extract_tiff_file | duration=0.0s | attempt=1 | rc=None
+[PASS] payload_get_fov_status | duration=8.17s | attempt=1 | rc=0
+[PASS] payload_get_status | duration=8.15s | attempt=1 | rc=0
+[PASS] payload_get_video_streaming | duration=15.15s | attempt=1 | rc=0
+[PASS] payload_set_gps | duration=8.14s | attempt=1 | rc=0
+[PASS] payload_set_stream_bitrate | duration=2.2s | attempt=1 | rc=0
+[PASS] payload_set_system_time | duration=8.13s | attempt=1 | rc=0

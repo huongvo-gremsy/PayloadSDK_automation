@@ -1,0 +1,252 @@
+{
+  "started_at": "2026-05-26T02:38:52.651901+00:00",
+  "finished_at": "2026-05-26T02:44:02.982848+00:00",
+  "duration_s": 310.33,
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "steps": [
+    {
+      "name": "check_connect",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 2.32,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "connect"
+      ],
+      "started_at": "2026-05-26T02:38:52.651907+00:00",
+      "finished_at": "2026-05-26T02:38:54.973202+00:00",
+      "output_lines": 21
+    },
+    {
+      "name": "camera_eo_capture_image",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 4.86,
+      "return_code": -2,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "capture"
+      ],
+      "started_at": "2026-05-26T02:38:56.975347+00:00",
+      "finished_at": "2026-05-26T02:39:01.835937+00:00",
+      "output_lines": 47
+    },
+    {
+      "name": "camera_eo_record_video",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 13.31,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "record"
+      ],
+      "started_at": "2026-05-26T02:39:02.838210+00:00",
+      "finished_at": "2026-05-26T02:39:16.149911+00:00",
+      "output_lines": 38
+    },
+    {
+      "name": "camera_eo_set_shutter_speed",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 16.22,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "shutter"
+      ],
+      "started_at": "2026-05-26T02:39:17.151347+00:00",
+      "finished_at": "2026-05-26T02:39:33.372987+00:00",
+      "output_lines": 27
+    },
+    {
+      "name": "camera_eo_set_zoom_focus",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 53.35,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "zoom",
+        "focus"
+      ],
+      "started_at": "2026-05-26T02:39:34.375240+00:00",
+      "finished_at": "2026-05-26T02:40:27.729066+00:00",
+      "output_lines": 57
+    },
+    {
+      "name": "camera_ir_capture_image",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 5.12,
+      "return_code": -2,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "ir",
+        "capture"
+      ],
+      "started_at": "2026-05-26T02:40:28.730501+00:00",
+      "finished_at": "2026-05-26T02:40:33.853919+00:00",
+      "output_lines": 47
+    },
+    {
+      "name": "camera_ir_record_video",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 12.49,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "ir",
+        "record"
+      ],
+      "started_at": "2026-05-26T02:40:34.854840+00:00",
+      "finished_at": "2026-05-26T02:40:47.349286+00:00",
+      "output_lines": 88
+    },
+    {
+      "name": "camera_ir_set_palette",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 21.21,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "ir",
+        "palette"
+      ],
+      "started_at": "2026-05-26T02:40:48.350097+00:00",
+      "finished_at": "2026-05-26T02:41:09.556412+00:00",
+      "output_lines": 30
+    },
+    {
+      "name": "camera_ir_set_zoom",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 41.25,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "ir",
+        "zoom"
+      ],
+      "started_at": "2026-05-26T02:41:10.557882+00:00",
+      "finished_at": "2026-05-26T02:41:51.809540+00:00",
+      "output_lines": 46
+    },
+    {
+      "name": "camera_ir_do_ffc_control",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 26.22,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "ir",
+        "ffc"
+      ],
+      "started_at": "2026-05-26T02:41:52.810863+00:00",
+      "finished_at": "2026-05-26T02:42:19.030025+00:00",
+      "output_lines": 28
+    },
+    {
+      "name": "camera_time_lapse_photography",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 15.3,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "settings"
+      ],
+      "started_at": "2026-05-26T02:42:20.030869+00:00",
+      "finished_at": "2026-05-26T02:42:35.328177+00:00",
+      "output_lines": 32
+    },
+    {
+      "name": "camera_change_settings",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 17.31,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "settings"
+      ],
+      "started_at": "2026-05-26T02:42:36.329668+00:00",
+      "finished_at": "2026-05-26T02:42:53.634678+00:00",
+      "output_lines": 120
+    },
+    {
+      "name": "camera_load_settings",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 11.24,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "settings"
+      ],
+      "started_at": "2026-05-26T02:42:54.636202+00:00",
+      "finished_at": "2026-05-26T02:43:05.877954+00:00",
+      "output_lines": 63
+    },
+    {
+      "name": "camera_do_setzoom_individual",
+      "status": "PASS",
+      "passed": true,
+      "duration_s": 55.1,
+      "return_code": 0,
+      "attempt": 1,
+      "failure_reason": "",
+      "tags": [
+        "camera",
+        "eo",
+        "zoom"
+      ],
+      "started_at": "2026-05-26T02:43:06.878891+00:00",
+      "finished_at": "2026-05-26T02:44:01.981330+00:00",
+      "output_lines": 191
+    }
+  ]
+}

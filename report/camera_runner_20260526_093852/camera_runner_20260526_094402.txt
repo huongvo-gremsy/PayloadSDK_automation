@@ -1,0 +1,27 @@
+PayloadSDK Test Summary
+========================================
+Started : 2026-05-26T02:38:52.651901+00:00
+Finished: 2026-05-26T02:44:02.982848+00:00
+Duration: 310.33s
+
+Summary
+  Total  : 14
+  Passed : 14
+  Failed : 0
+  Skipped: 0
+
+Steps
+[PASS] check_connect | duration=2.32s | attempt=1 | rc=0
+[PASS] camera_eo_capture_image | duration=4.86s | attempt=1 | rc=-2
+[PASS] camera_eo_record_video | duration=13.31s | attempt=1 | rc=0
+[PASS] camera_eo_set_shutter_speed | duration=16.22s | attempt=1 | rc=0
+[PASS] camera_eo_set_zoom_focus | duration=53.35s | attempt=1 | rc=0
+[PASS] camera_ir_capture_image | duration=5.12s | attempt=1 | rc=-2
+[PASS] camera_ir_record_video | duration=12.49s | attempt=1 | rc=0
+[PASS] camera_ir_set_palette | duration=21.21s | attempt=1 | rc=0
+[PASS] camera_ir_set_zoom | duration=41.25s | attempt=1 | rc=0
+[PASS] camera_ir_do_ffc_control | duration=26.22s | attempt=1 | rc=0
+[PASS] camera_time_lapse_photography | duration=15.3s | attempt=1 | rc=0
+[PASS] camera_change_settings | duration=17.31s | attempt=1 | rc=0
+[PASS] camera_load_settings | duration=11.24s | attempt=1 | rc=0
+[PASS] camera_do_setzoom_individual | duration=55.1s | attempt=1 | rc=0

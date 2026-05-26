@@ -1,0 +1,46 @@
+08:18:19 [INFO] PayloadSDK Gimbal Test Runner
+08:18:19 [INFO] Examples  : /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples
+08:18:19 [INFO] Python    : /usr/bin/python3
+08:18:19 [INFO] Steps     : 8 active, 0 skipped
+08:18:19 [INFO] ━━ [check_connect] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/check_connect.py
+08:18:22 [INFO] ── [check_connect] PASS  (2.6s, rc=0)
+08:18:22 [INFO] [check_connect] Waiting 2.0s before next step…
+08:18:24 [INFO] PASS  check_connect                  PASS  2.6s
+08:18:24 [INFO] ━━ [gimbal_load_settings_before] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/gimbal_load_settings.py
+08:18:32 [INFO] [gimbal_load_settings_before] max_duration=8.0s reached — sending SIGINT.
+08:18:32 [INFO] [gimbal_load_settings_before] Sending SIGINT (Ctrl+C equivalent)…
+08:18:32 [INFO] ── [gimbal_load_settings_before] PASS  (8.1s, rc=0)
+08:18:32 [INFO] [gimbal_load_settings_before] Waiting 1.0s before next step…
+08:18:33 [INFO] PASS  gimbal_load_settings_before    PASS  8.1s
+08:18:33 [INFO] ━━ [gimbal_change_settings] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/gimbal_change_settings.py
+08:18:40 [INFO] ── [gimbal_change_settings] PASS  (7.3s, rc=0)
+08:18:40 [INFO] [gimbal_change_settings] Waiting 1.0s before next step…
+08:18:41 [INFO] PASS  gimbal_change_settings         PASS  7.3s
+08:18:41 [INFO] ━━ [gimbal_load_settings_after] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/gimbal_load_settings.py
+08:18:49 [INFO] [gimbal_load_settings_after] max_duration=8.0s reached — sending SIGINT.
+08:18:49 [INFO] [gimbal_load_settings_after] Sending SIGINT (Ctrl+C equivalent)…
+08:18:49 [INFO] ── [gimbal_load_settings_after] PASS  (8.1s, rc=0)
+08:18:49 [INFO] [gimbal_load_settings_after] Waiting 1.0s before next step…
+08:18:50 [INFO] PASS  gimbal_load_settings_after     PASS  8.1s
+08:18:50 [INFO] ━━ [gimbal_move_angle] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/gimbal_move_angle.py
+08:19:02 [INFO] ── [gimbal_move_angle] PASS  (12.0s, rc=0)
+08:19:02 [INFO] [gimbal_move_angle] Waiting 1.0s before next step…
+08:19:03 [INFO] PASS  gimbal_move_angle              PASS  12.0s
+08:19:03 [INFO] ━━ [gimbal_move_speed] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/gimbal_move_speed.py
+08:19:15 [INFO] ── [gimbal_move_speed] PASS  (11.9s, rc=0)
+08:19:15 [INFO] [gimbal_move_speed] Waiting 1.0s before next step…
+08:19:16 [INFO] PASS  gimbal_move_speed              PASS  11.9s
+08:19:16 [INFO] ━━ [gimbal_set_mode] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/gimbal_set_mode.py
+08:19:43 [INFO] ── [gimbal_set_mode] PASS  (26.5s, rc=0)
+08:19:43 [INFO] [gimbal_set_mode] Waiting 1.0s before next step…
+08:19:44 [INFO] PASS  gimbal_set_mode                PASS  26.5s
+08:19:44 [INFO] ━━ [gimbal_control_example] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/gimbal_control_example.py
+08:21:00 [INFO] ── [gimbal_control_example] PASS  (76.2s, rc=0)
+08:21:00 [INFO] [gimbal_control_example] Waiting 1.0s before next step…
+08:21:01 [INFO] PASS  gimbal_control_example         PASS  76.2s
+08:21:01 [INFO] 
+08:21:01 [INFO] =======================================================
+08:21:01 [INFO]   RESULTS:  8 passed  0 failed  0 skipped  (161.8s total)
+08:21:01 [INFO] =======================================================
+08:21:01 [INFO] Report written → /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/automation/report/gimbal_20260526_081819/gimbal_20260526_082101.html
+08:21:01 [INFO] LOG file    -> /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/automation/report/gimbal_20260526_081819/gimbal_20260526_081819.log

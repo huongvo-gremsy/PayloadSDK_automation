@@ -1,0 +1,63 @@
+11:14:39 [INFO] PayloadSDK Payload Test Runner
+11:14:39 [INFO] Examples  : /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples
+11:14:39 [INFO] Python    : /usr/bin/python3
+11:14:39 [INFO] Steps     : 9 active, 1 skipped
+11:14:39 [INFO] TIFF step : skipped because --tiff-file was not provided
+11:14:39 [INFO] ━━ [payload_do_object_detection] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_do_object_detection.py
+11:14:52 [INFO] ── [payload_do_object_detection] PASS  (12.8s, rc=0)
+11:14:52 [INFO] [payload_do_object_detection] Waiting 1.0s before next step…
+11:14:53 [INFO] PASS  payload_do_object_detection      PASS  12.8s
+11:14:53 [INFO] ━━ [payload_do_object_tracking] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_do_object_tracking.py
+11:15:08 [INFO] [payload_do_object_tracking] max_duration=15.0s reached — sending SIGINT.
+11:15:08 [INFO] [payload_do_object_tracking] Sending SIGINT (Ctrl+C equivalent)…
+11:15:08 [INFO] ── [payload_do_object_tracking] PASS  (15.2s, rc=0)
+11:15:08 [INFO] [payload_do_object_tracking] Waiting 1.0s before next step…
+11:15:09 [INFO] PASS  payload_do_object_tracking       PASS  15.2s
+11:15:09 [INFO] ━━ [payload_download_media_files] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_download_media_files.py
+11:15:17 [INFO] [payload_download_media_files] max_duration=8.0s reached — sending SIGINT.
+11:15:17 [INFO] [payload_download_media_files] Sending SIGINT (Ctrl+C equivalent)…
+11:15:17 [INFO] ── [payload_download_media_files] PASS  (8.2s, rc=0)
+11:15:17 [INFO] [payload_download_media_files] Waiting 1.0s before next step…
+11:15:18 [INFO] PASS  payload_download_media_files     PASS  8.2s
+11:15:18 [INFO] ── [payload_extract_tiff_file] SKIP (disabled)
+11:15:18 [INFO] SKIP  payload_extract_tiff_file        SKIP  0.0s
+11:15:18 [INFO] ━━ [payload_get_fov_status] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_get_fov_status.py
+11:15:26 [INFO] [payload_get_fov_status] max_duration=8.0s reached — sending SIGINT.
+11:15:26 [INFO] [payload_get_fov_status] Sending SIGINT (Ctrl+C equivalent)…
+11:15:26 [INFO] ── [payload_get_fov_status] PASS  (8.2s, rc=0)
+11:15:26 [INFO] [payload_get_fov_status] Waiting 1.0s before next step…
+11:15:27 [INFO] PASS  payload_get_fov_status           PASS  8.2s
+11:15:27 [INFO] ━━ [payload_get_status] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_get_status.py
+11:15:35 [INFO] [payload_get_status] max_duration=8.0s reached — sending SIGINT.
+11:15:35 [INFO] [payload_get_status] Sending SIGINT (Ctrl+C equivalent)…
+11:15:36 [INFO] ── [payload_get_status] PASS  (8.1s, rc=0)
+11:15:36 [INFO] [payload_get_status] Waiting 1.0s before next step…
+11:15:37 [INFO] PASS  payload_get_status               PASS  8.1s
+11:15:37 [INFO] ━━ [payload_get_video_streaming] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_get_video_streaming.py
+11:15:52 [INFO] [payload_get_video_streaming] max_duration=15.0s reached — sending SIGINT.
+11:15:52 [INFO] [payload_get_video_streaming] Sending SIGINT (Ctrl+C equivalent)…
+11:15:52 [INFO] ── [payload_get_video_streaming] PASS  (15.2s, rc=0)
+11:15:52 [INFO] [payload_get_video_streaming] Waiting 1.0s before next step…
+11:15:53 [INFO] PASS  payload_get_video_streaming      PASS  15.2s
+11:15:53 [INFO] ━━ [payload_set_gps] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_set_gps.py
+11:16:01 [INFO] [payload_set_gps] max_duration=8.0s reached — sending SIGINT.
+11:16:01 [INFO] [payload_set_gps] Sending SIGINT (Ctrl+C equivalent)…
+11:16:01 [INFO] ── [payload_set_gps] PASS  (8.1s, rc=0)
+11:16:01 [INFO] [payload_set_gps] Waiting 1.0s before next step…
+11:16:02 [INFO] PASS  payload_set_gps                  PASS  8.1s
+11:16:02 [INFO] ━━ [payload_set_stream_bitrate] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_set_stream_bitrate.py
+11:16:04 [INFO] ── [payload_set_stream_bitrate] PASS  (2.2s, rc=0)
+11:16:04 [INFO] [payload_set_stream_bitrate] Waiting 1.0s before next step…
+11:16:05 [INFO] PASS  payload_set_stream_bitrate       PASS  2.2s
+11:16:05 [INFO] ━━ [payload_set_system_time] Starting: /usr/bin/python3 /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/examples/payload_set_system_time.py
+11:16:13 [INFO] [payload_set_system_time] max_duration=8.0s reached — sending SIGINT.
+11:16:13 [INFO] [payload_set_system_time] Sending SIGINT (Ctrl+C equivalent)…
+11:16:13 [INFO] ── [payload_set_system_time] PASS  (8.1s, rc=0)
+11:16:13 [INFO] [payload_set_system_time] Waiting 1.0s before next step…
+11:16:14 [INFO] PASS  payload_set_system_time          PASS  8.1s
+11:16:14 [INFO] 
+11:16:14 [INFO] =======================================================
+11:16:14 [INFO]   RESULTS:  9 passed  0 failed  1 skipped  (95.2s total)
+11:16:14 [INFO] =======================================================
+11:16:14 [INFO] Report written → /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/automation/report/payload_runner_20260526_111439/payload_runner_20260526_111614.html
+11:16:14 [INFO] LOG file    -> /home/huongvo/Documents/testing_documents/sdk_python/PayloadSDK_VIO_v305_python/PayloadSdk/automation/report/payload_runner_20260526_111439/payload_runner_20260526_111439.log
