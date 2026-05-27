@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import shlex
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -98,10 +99,23 @@ _STATUS_COLOR = {"PASS": "#22c55e", "FAIL": "#ef4444", "SKIP": "#94a3b8"}
 _STATUS_BG    = {"PASS": "#f0fdf4", "FAIL": "#fef2f2", "SKIP": "#f8fafc"}
 
 
+def _report_target_info() -> str:
+    libs_dir = Path(__file__).resolve().parents[2] / "libs"
+    if str(libs_dir) not in sys.path:
+        sys.path.append(str(libs_dir))
+
+    try:
+        from config import PAYLOAD_TYPE, ConnectionConfig
+        return f"{PAYLOAD_TYPE} - {ConnectionConfig.UDP_IP_TARGET}"
+    except Exception:
+        return "Unknown payload - Unknown target"
+
+
 def render_html(suite: "SuiteResult", path: str):
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     rows = "\n".join(_step_row(r) for r in suite.results)
     pass_pct = round(suite.passed / suite.total * 100) if suite.total else 0
+    target_info = _report_target_info()
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -114,6 +128,7 @@ def render_html(suite: "SuiteResult", path: str):
   body {{ font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }}
   .header {{ background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 32px 40px; border-bottom: 1px solid #1e293b; }}
   .header h1 {{ font-size: 1.6rem; font-weight: 700; color: #f1f5f9; letter-spacing: -0.02em; }}
+  .header .subhead {{ color: #cbd5e1; font-size: 1rem; margin-top: 8px; font-weight: 600; }}
   .header .meta {{ color: #64748b; font-size: 0.85rem; margin-top: 6px; }}
   .summary {{ display: flex; gap: 16px; padding: 24px 40px; flex-wrap: wrap; }}
   .card {{ background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px 24px; min-width: 140px; }}
@@ -162,6 +177,7 @@ def render_html(suite: "SuiteResult", path: str):
 
 <div class="header">
   <h1>📡 PayloadSDK Python Report</h1>
+  <div class="subhead">{target_info}</div>
   <div class="meta">Generated {ts} &nbsp;·&nbsp; Duration {round(suite.duration, 1)}s</div>
 </div>
 
